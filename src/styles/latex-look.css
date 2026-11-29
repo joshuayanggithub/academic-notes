@@ -34,8 +34,12 @@ html body .callout.callout[data-callout]:is(
   --an-latex-ui: var(--an-latex-hue, var(--text-normal));
   /* Change this one line to restyle every box (e.g. var(--font-text) for the note font). */
   --an-latex-font: "Latin Modern Roman", "CMU Serif", "Times New Roman", serif;
-  /* Box text uses the note's font size. */
-  --an-latex-size: 1em;
+  /* Optically the same size as the note's sans-serif: the serif's lowercase
+   * letters are 1.135x shorter (x-height 0.447 vs 0.508 for the system font),
+   * so this scale matches them. MathJax sizes math from the x-height, so math
+   * in boxes also matches the note's math zoom (e.g. a 1.3em .MathJax snippet).
+   * Set to 1em if you change --an-latex-font to the note font. */
+  --an-latex-size: 1.135em;
   --an-latex-line-height: 1.6;
   line-height: var(--an-latex-line-height);
   --an-box-margin: 1.2em 0;
