@@ -1,7 +1,7 @@
 /* academic-notes-latex (fork): LaTeX amsthm look.
  *
  * Gives theorem-like environments the look of a LaTeX book: a thin frame,
- * "Theorem 11 (Title)." inline with the first paragraph, an italic statement
+ * "Theorem 11 (Title)." on its own line above the statement, an italic statement
  * for theorem-like types and an upright one for definitions and examples.
  * The look follows LaTeX-like Theorem & Equation Referencer (Ryota Ushio);
  * these rules are written for Academic Notes' own markup.
@@ -49,32 +49,27 @@ html body .callout.callout[data-callout]:is(
   --an-motif-display: none;
   display: flow-root;
 
-  /* Run-in heading: the title and the first paragraph are inline boxes in one
-   * line, so the label shares the paragraph's baseline (a float does not,
-   * and drifts upward when the line holds tall inline math). */
+  /* The heading ("Theorem 11 (Title).") sits on its own line; the statement
+   * starts on the next line. */
   & > .callout-title {
-    display: inline !important;
+    display: block !important;
     float: none;
     max-width: none;
+    margin: 0 0 .3em !important;
     font: 400 var(--an-latex-size)/var(--an-latex-line-height) var(--an-latex-font);
     box-shadow: none;
     & > .callout-title-inner { display: inline; }
-    & > .callout-fold { display: inline-flex; vertical-align: middle; }
+    & > .callout-fold { display: inline-flex; vertical-align: middle; margin-inline-start: .4em; }
   }
   & > .callout-content {
-    display: inline;
+    display: block;
     padding: 0;
     font: var(--an-latex-size)/var(--an-latex-line-height) var(--an-latex-font);
     & > :first-child { margin-top: 0; }
-    & > p:first-child { display: inline; }
     /* No extra gap under a closing display equation. */
     & > .math-block:last-child mjx-container[display="true"] { margin-bottom: .25em; }
   }
-  /* A statement that opens with math, a list or a nested block starts below. */
-  &:has(> .callout-content > :first-child:not(p)) {
-    & > .callout-title { display: block !important; margin: 0 0 .35em !important; }
-    & > .callout-content { display: block; }
-  }
+  &.is-collapsed > .callout-title { margin-bottom: 0 !important; }
   &.is-collapsed > .callout-content { display: none; }
 
   /* "Theorem 11 (Title)." instead of "Theorem 11 · Title". */

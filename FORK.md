@@ -1,6 +1,6 @@
 # Academic Notes (LaTeX look): fork notes
 
-This is a fork of Academic Notes by Kristal Boltinn (https://github.com/kristal-boltinn/academic-notes), MIT licence. It changes only the look of theorem-like boxes, to match a LaTeX book: a thin frame, **Theorem 11** (Title). as a run-in heading on the first line, an italic statement for theorem-like types, and a serif font at 1.1× the note size (`--an-latex-size`).
+This is a fork of Academic Notes by Kristal Boltinn (https://github.com/kristal-boltinn/academic-notes), MIT licence. It changes only the look of theorem-like boxes, to match a LaTeX book: a thin frame, **Theorem 11** (Title). on its own line above the statement, an italic statement for theorem-like types, and a serif font at 1.1× the note size (`--an-latex-size`).
 
 Plugin id: `academic-notes-latex`. The id is different from upstream's, so Obsidian's "Check for updates" never replaces this build with the upstream release. Note syntax (`> [!theorem] Title`, block references, index markers) is the same as upstream, so notes work with either plugin. Do not enable both at once.
 
