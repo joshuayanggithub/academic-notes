@@ -19,6 +19,7 @@
 <script>
   window.MathJax = {
     tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+    chtml: { matchFontHeight: false },  /* like Obsidian: math size follows font-size only */
     startup: { pageReady: () => MathJax.startup.defaultPageReady().then(() => { document.body.dataset.ready = '1'; }) }
   };
   const params = new URLSearchParams(location.search);

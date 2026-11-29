@@ -33,16 +33,16 @@ html body .callout.callout[data-callout]:is(
   --an-latex-ui: var(--an-latex-hue, var(--text-normal));
   /* Change this one line to restyle every box (e.g. var(--font-text) for the note font). */
   --an-latex-font: "Latin Modern Roman", "CMU Serif", "Times New Roman", serif;
-  /* Optically the same size as the note's sans-serif: the serif's lowercase
-   * letters are 1.135x shorter (x-height 0.447 vs 0.508 for the system font),
-   * so 1.135em matches them; 1.2em is a little larger by choice. MathJax sizes
-   * math from the x-height, so box math follows the note's math zoom too.
-   * Set to 1em if you change --an-latex-font to the note font. */
-  --an-latex-size: 1.2em;
-  /* Math in boxes: MathJax scales math to the box font, which makes it a
-   * little larger than the note's math at 1.2em. This brings it back to the
-   * note's math size (measured: 18.2px in boxes vs 17.9px in notes). */
-  --an-latex-math-zoom: 0.98;
+  /* Box text scale relative to the note text. The serif's lowercase letters
+   * are shorter than the system sans-serif's (x-height 0.447 vs 0.508), so
+   * 1.135 looks the same size; 1.2 is a little larger by choice. */
+  --an-latex-scale: 1.2;
+  --an-latex-size: calc(var(--an-latex-scale) * 1em);
+  /* Obsidian sizes math from the surrounding font size only (MathJax does not
+   * measure the box font there), so box math would grow with --an-latex-scale.
+   * This cancels it: math in boxes is exactly the note's math size, including
+   * any math zoom snippet (e.g. .MathJax { font-size: 1.3em }). */
+  --an-latex-math-zoom: calc(1 / var(--an-latex-scale));
   --an-latex-line-height: 1.6;
   line-height: var(--an-latex-line-height);
   --an-box-margin: 1.2em 0;
