@@ -1,6 +1,6 @@
 # Academic Notes (LaTeX look): fork notes
 
-This is a fork of Academic Notes by Kristal Boltinn (https://github.com/kristal-boltinn/academic-notes), MIT licence. It changes only the look of theorem-like boxes, to match a LaTeX book: a thin frame, **Theorem 11** (Title). inline with the text, an italic statement for theorem-like types, and a serif font.
+This is a fork of Academic Notes by Kristal Boltinn (https://github.com/kristal-boltinn/academic-notes), MIT licence. It changes only the look of theorem-like boxes, to match a LaTeX book: a thin frame, **Theorem 11** (Title). as a run-in heading on the first line, an italic statement for theorem-like types, and a serif font at 1.1× the note size (`--an-latex-size`).
 
 Plugin id: `academic-notes-latex`. The id is different from upstream's, so Obsidian's "Check for updates" never replaces this build with the upstream release. Note syntax (`> [!theorem] Title`, block references, index markers) is the same as upstream, so notes work with either plugin. Do not enable both at once.
 
@@ -11,6 +11,7 @@ Plugin id: `academic-notes-latex`. The id is different from upstream's, so Obsid
 | `src/styles/latex-look.css` | The LaTeX look. Edit this file to customize. `--an-latex-font` sets the box font. |
 | `scripts/fork-install.mjs` | Runs upstream's build, adds `latex-look.css`, writes the fork's manifest, installs into a vault. |
 | `scripts/fork-sync.sh` | Merges the newest upstream release, rebuilds, installs. |
+| `scripts/fork-preview/` | Renders sample boxes outside Obsidian (Reading view and Live Preview, light and dark) in hidden Electron. |
 | `FORK.md` | This file. |
 
 Because the fork only adds files, merging an upstream release never conflicts.
@@ -21,6 +22,10 @@ Because the fork only adds files, merging an upstream release never conflicts.
 - `latex-look`: the fork. It is based on upstream release tags, not on upstream `main`, so it only gets released code.
 
 ## Commands
+
+Preview a change to `latex-look.css` without touching Obsidian (screenshots go to `output/fork-preview/shot-light.png` and `shot-dark.png`):
+
+    scripts/fork-preview/run.sh
 
 Install or reinstall after editing `latex-look.css`:
 

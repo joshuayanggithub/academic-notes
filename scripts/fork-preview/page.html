@@ -1,0 +1,90 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Test page: Obsidian's own app.css + the user's enabled snippet + the fork's
+     built styles, with the DOM Obsidian's Reading view produces for callouts. -->
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="big-math.css">
+<link rel="stylesheet" href="plugin.css">
+<style>
+  body { --font-text-size: 15px; overflow: auto !important; }
+  .app-container, .workspace-leaf-content, .markdown-reading-view { height: auto !important; position: static !important; }
+  .markdown-preview-view { padding: 24px 32px 40px !important; height: auto !important; overflow: visible !important; }
+  .markdown-source-view, .markdown-source-view .cm-editor, .cm-scroller, .cm-sizer, .cm-contentContainer, .cm-content { height: auto !important; min-height: 0 !important; position: static !important; overflow: visible !important; }
+  .cm-scroller { display: block !important; }
+  .cm-sizer, .cm-contentContainer, .cm-content { width: 100% !important; max-width: none !important; flex: none !important; }
+  .app-container, .workspace-leaf-content, .markdown-source-view { display: block !important; width: 100% !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+    startup: { pageReady: () => MathJax.startup.defaultPageReady().then(() => { document.body.dataset.ready = '1'; }) }
+  };
+  const params = new URLSearchParams(location.search);
+  document.documentElement.dataset.theme = params.get('theme') || 'light';
+</script>
+<script src="mathjax/tex-chtml-full.js"></script>
+</head>
+<body class="an-active mod-macos">
+<script>document.body.classList.add('theme-' + (params.get('theme') || 'light'));</script>
+<div class="app-container"><div class="workspace-leaf-content" data-type="markdown"><div class="markdown-reading-view">
+<div class="markdown-preview-view markdown-rendered allow-fold-headings show-indentation-guide allow-fold-lists">
+<div class="markdown-preview-sizer markdown-preview-section">
+
+<div class="el-h2"><h2 dir="auto">Weak form of the continuity equation</h2></div>
+<div class="el-p"><p dir="auto">Ordinary note text for size comparison: let $p_t$ be the law of $X_t$, and let $u_t$ be a velocity field.</p></div>
+
+<div class="el-div"><div data-callout-metadata="" data-callout-fold="" data-callout="definition" class="callout an-math-callout" data-an-type="definition">
+  <div class="callout-title" dir="auto"><div class="callout-icon"></div><div class="callout-title-inner"><span class="phb-type-label">Definition 8</span><span class="phb-title-name">Weak continuity equation</span></div></div>
+  <div class="callout-content">
+    <p dir="auto">Let $p_t$ be the law of $X_t$, and let $u_t$ be a velocity field. $(p_t,u_t)$ satisfies the <strong>weak continuity equation</strong> if, for every smooth, compactly supported test function $\varphi\in C_c^\infty(\mathbb R^d)$,</p>
+    <div class="math math-block">$$\frac{d}{dt}\mathbb E[\varphi(X_t)]=\mathbb E\bigl[\nabla\varphi(X_t)\cdot u_t(X_t)\bigr].$$</div>
+  </div>
+</div></div>
+
+<div class="el-div"><div data-callout-metadata="" data-callout-fold="" data-callout="proposition" class="callout an-math-callout" data-an-type="proposition">
+  <div class="callout-title" dir="auto"><div class="callout-icon"></div><div class="callout-title-inner"><span class="phb-type-label">Proposition 9</span><span class="phb-title-name">Strong form implies weak form</span></div></div>
+  <div class="callout-content"><p dir="auto">If $p_t$ has a smooth density satisfying $\partial_t p_t=-\nabla\cdot(p_tu_t)$, then $(p_t,u_t)$ satisfies the weak continuity equation.</p></div>
+</div></div>
+
+<div class="el-div"><div data-callout-metadata="" data-callout-fold="" data-callout="proof" class="callout an-math-callout" data-an-type="proof">
+  <div class="callout-title" dir="auto"><div class="callout-icon"></div><div class="callout-title-inner"><span class="phb-type-label">Proof</span><span class="phb-title-name"></span></div></div>
+  <div class="callout-content"><p dir="auto">Multiply the strong form by $\varphi$ and integrate over $\mathbb R^d$. Integration by parts moves the divergence onto $\varphi$.</p></div>
+</div></div>
+
+<div class="el-div"><div data-callout-metadata="" data-callout-fold="" data-callout="theorem" class="callout an-math-callout" data-an-type="theorem">
+  <div class="callout-title" dir="auto"><div class="callout-icon"></div><div class="callout-title-inner"><span class="phb-type-label">Theorem 10</span><span class="phb-title-name">Statement that starts with a list</span></div></div>
+  <div class="callout-content"><ol><li>The first item uses $u_t(x)=\mathbb E[U_t\mid X_t=x]$.</li><li>The second item has <em>emphasis</em> and <strong>bold</strong>.</li></ol></div>
+</div></div>
+
+<div class="el-div"><div data-callout-metadata="" data-callout-fold="" data-callout="example" class="callout an-math-callout" data-an-type="example">
+  <div class="callout-title" dir="auto"><div class="callout-icon"></div><div class="callout-title-inner"><span class="phb-type-label">Example 11</span><span class="phb-title-name"></span></div></div>
+  <div class="callout-content"><p dir="auto">An example with no title. Gaussian data: $X_1\sim\mathcal N(\mu,\sigma^2I)$ gives $s_t^2=(1-t)^2+t^2\sigma^2$.</p></div>
+</div></div>
+
+<div class="el-div"><div data-callout-metadata="" data-callout-fold="-" data-callout="corollary" class="callout an-math-callout is-collapsible is-collapsed" data-an-type="corollary">
+  <div class="callout-title" dir="auto"><div class="callout-icon"></div><div class="callout-title-inner"><span class="phb-type-label">Corollary 12</span><span class="phb-title-name">Folded corollary</span></div><div class="callout-fold is-collapsed"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></div></div>
+  <div class="callout-content" style="display:none"><p>Hidden.</p></div>
+</div></div>
+
+
+<div class="el-h2"><h2 dir="auto">Live Preview copy</h2></div>
+</div></div></div>
+<div class="markdown-source-view cm-s-obsidian mod-cm6 is-live-preview is-readable-line-width node-insert-event" style="padding:0 32px">
+<div class="cm-editor ͼ1 ͼ2"><div class="cm-scroller"><div class="cm-sizer"><div class="cm-contentContainer"><div class="cm-content cm-lineWrapping" contenteditable="true">
+<div class="cm-line">Live Preview line with math $p_t$ and $X_t$ for size comparison.</div>
+<div class="cm-embed-block markdown-rendered cm-callout" contenteditable="false"><div data-callout-metadata="" data-callout-fold="" data-callout="definition" class="callout an-math-callout" data-an-type="definition">
+  <div class="callout-title" dir="auto"><div class="callout-icon"></div><div class="callout-title-inner"><span class="phb-type-label">Definition 8</span><span class="phb-title-name">Weak continuity equation</span></div></div>
+  <div class="callout-content">
+    <p dir="auto">Let $p_t$ be the law of $X_t$, and let $u_t$ be a velocity field. $(p_t,u_t)$ satisfies the <strong>weak continuity equation</strong> if, for every smooth, compactly supported test function $\varphi\in C_c^\infty(\mathbb R^d)$,</p>
+    <div class="math math-block">$$\frac{d}{dt}\mathbb E[\varphi(X_t)]=\mathbb E\bigl[\nabla\varphi(X_t)\cdot u_t(X_t)\bigr].$$</div>
+  </div>
+</div></div>
+
+
+</div></div></div></div></div></div>
+<div><div><div><div class="el-p"><p dir="auto">More ordinary note text after the boxes, to compare the size of the text inside and outside a box.</p></div>
+</div></div></div></div></div>
+</body>
+</html>
