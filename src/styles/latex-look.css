@@ -1,8 +1,7 @@
 /* academic-notes-latex (fork): LaTeX amsthm look.
  *
  * Gives theorem-like environments the look of a LaTeX book: a thin frame,
- * "Theorem 11 (Title)." on its own line above the statement, an italic statement
- * for theorem-like types and an upright one for definitions and examples.
+ * "Theorem 11 (Title)." on its own line above an upright statement.
  * Each type has a muted hue for its frame and label (variables at the end).
  * The look follows LaTeX-like Theorem & Equation Referencer (Ryota Ushio);
  * these rules are written for Academic Notes' own markup.
@@ -36,10 +35,10 @@ html body .callout.callout[data-callout]:is(
   --an-latex-font: "Latin Modern Roman", "CMU Serif", "Times New Roman", serif;
   /* Optically the same size as the note's sans-serif: the serif's lowercase
    * letters are 1.135x shorter (x-height 0.447 vs 0.508 for the system font),
-   * so this scale matches them. MathJax sizes math from the x-height, so math
-   * in boxes also matches the note's math zoom (e.g. a 1.3em .MathJax snippet).
+   * so 1.135em matches them; 1.2em is a little larger by choice. MathJax sizes
+   * math from the x-height, so box math follows the note's math zoom too.
    * Set to 1em if you change --an-latex-font to the note font. */
-  --an-latex-size: 1.135em;
+  --an-latex-size: 1.2em;
   --an-latex-line-height: 1.6;
   line-height: var(--an-latex-line-height);
   --an-box-margin: 1.2em 0;
@@ -85,20 +84,6 @@ html body .callout.callout[data-callout]:is(
   & > .callout-title > .callout-title-inner::after { content: "."; font-weight: 700; }
 }
 
-/* amsthm "plain" style: theorem-like statements are italic. */
-html body .callout.callout[data-callout]:is(
-  [data-callout="thm"], [data-callout="theorem"],
-  [data-callout="axiom"], [data-callout="axm"],
-  [data-callout="hypothesis"], [data-callout="hyp"],
-  [data-callout="lem"], [data-callout="lemma"],
-  [data-callout="prp"], [data-callout="prop"], [data-callout="proposition"],
-  [data-callout="cor"], [data-callout="corollary"],
-  [data-callout="claim"], [data-callout="clm"],
-  [data-callout="conjecture"], [data-callout="cnj"]
-) > .callout-content {
-  font-style: italic;
-  & :is(strong, b) { font-style: italic; }
-}
 
 /* Muted hue per type. Change any line to recolor that type everywhere. */
 body {
