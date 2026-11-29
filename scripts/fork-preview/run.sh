@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Preview the fork's look outside Obsidian: builds the styles, renders
 # page.html (Reading view + Live Preview markup) in hidden Electron, and
-# saves shot-light.png and shot-dark.png in output/fork-preview/.
+# saves page-{light,dark}.png and types-{light,dark}.png in output/fork-preview/.
 #
 #   scripts/fork-preview/run.sh
 #
@@ -10,7 +10,7 @@
 set -euo pipefail
 R="$(cd "$(dirname "$0")/../.." && pwd)"; SRC="$R/scripts/fork-preview"; OUT="$R/output/fork-preview"
 VAULT="${ACADEMIC_NOTES_VAULT:-/Users/joshuayang/Documents/Obsidian Vault}"
-mkdir -p "$OUT"; cp "$SRC/page.html" "$SRC/shot.cjs" "$OUT/"
+mkdir -p "$OUT"; cp "$SRC/page.html" "$SRC/types.html" "$SRC/shot.cjs" "$OUT/"
 cd "$R"; npm run build >/dev/null
 ASAR="$(ls -t "$HOME/Library/Application Support/obsidian/"obsidian-*.asar | head -1)"
 python3 -I - "$ASAR" "$OUT/app.css" <<'PY'
@@ -24,4 +24,6 @@ import { readFile, writeFile } from 'node:fs/promises';
 await writeFile('$OUT/plugin.css', (await readFile('styles.css','utf8')) + '\n' + await compileStyle('src/styles/latex-look.css'));"
 SNIP="$VAULT/.obsidian/snippets/big-math.css"; if [ -f "$SNIP" ]; then cp "$SNIP" "$OUT/big-math.css"; else : > "$OUT/big-math.css"; fi
 [ -e "$OUT/mathjax" ] || ln -s "$R/node_modules/mathjax/es5" "$OUT/mathjax"
-for theme in light dark; do "$R/node_modules/.bin/electron" "$OUT/shot.cjs" "$OUT/shot-$theme.png" "$theme" 2>/dev/null | grep saved; done
+for page in page types; do for theme in light dark; do
+  "$R/node_modules/.bin/electron" "$OUT/shot.cjs" "$OUT/$page-$theme.png" "$theme" "" "$page.html" 2>/dev/null | grep saved
+done; done

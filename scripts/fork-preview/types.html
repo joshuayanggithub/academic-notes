@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Test page: Obsidian's own app.css + the user's enabled snippet + the fork's
+     built styles, with the DOM Obsidian's Reading view produces for callouts. -->
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="big-math.css">
+<link rel="stylesheet" href="plugin.css">
+
+<style>
+  body { --font-text-size: 15px; overflow: auto !important; }
+  .app-container, .workspace-leaf-content, .markdown-reading-view { height: auto !important; position: static !important; }
+  .markdown-preview-view { padding: 24px 32px 40px !important; height: auto !important; overflow: visible !important; }
+  .markdown-source-view, .markdown-source-view .cm-editor, .cm-scroller, .cm-sizer, .cm-contentContainer, .cm-content { height: auto !important; min-height: 0 !important; position: static !important; overflow: visible !important; }
+  .cm-scroller { display: block !important; }
+  .cm-sizer, .cm-contentContainer, .cm-content { width: 100% !important; max-width: none !important; flex: none !important; }
+  .app-container, .workspace-leaf-content, .markdown-source-view { display: block !important; width: 100% !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+    startup: { pageReady: () => MathJax.startup.defaultPageReady().then(() => { document.body.dataset.ready = '1'; }) }
+  };
+  const params = new URLSearchParams(location.search);
+  document.documentElement.dataset.theme = params.get('theme') || 'light';
+</script>
+<script src="mathjax/tex-chtml-full.js"></script>
+</head>
+<body class="an-active mod-macos">
+<script>document.body.classList.add('theme-' + (params.get('theme') || 'light')); document.body.dataset.variant = params.get('variant') || '';</script>
+<div class="app-container"><div class="workspace-leaf-content" data-type="markdown"><div class="markdown-reading-view">
+<div class="markdown-preview-view markdown-rendered"><div class="markdown-preview-sizer markdown-preview-section">
+<div class="el-div"><div data-callout-metadata="" data-callout-fold="" data-callout="definition" class="callout an-math-callout" data-an-type="definition">
+  <div class="callout-title" dir="auto"><div class="callout-icon"></div><div class="callout-title-inner"><span class="phb-type-label">Definition 1</span><span class="phb-title-name">Marginal velocity</span></div></div>
+  <div class="callout-content"><p dir="auto">The marginal velocity is $u_t(x):=\mathbb E[U_t\mid X_t=x]$.</p></div></div></div>
+<div class="el-div"><div data-callout-metadata="" data-callout-fold="" data-callout="theorem" class="callout an-math-callout" data-an-type="theorem">
+  <div class="callout-title" dir="auto"><div class="callout-icon"></div><div class="callout-title-inner"><span class="phb-type-label">Theorem 2</span><span class="phb-title-name">Marginal velocity generates the path</span></div></div>
+  <div class="callout-content"><p dir="auto">$p_t=\mathcal L(X_t)$ satisfies the continuity equation with velocity $u_t$.</p></div></div></div>
+<div class="el-div"><div data-callout-metadata="" data-callout-fold="" data-callout="lemma" class="callout an-math-callout" data-an-type="lemma">
+  <div class="callout-title" dir="auto"><div class="callout-icon"></div><div class="callout-title-inner"><span class="phb-type-label">Lemma 3</span><span class="phb-title-name">Tower property</span></div></div>
+  <div class="callout-content"><p dir="auto">$\mathbb E[\mathbb E[U\mid X]]=\mathbb E[U]$.</p></div></div></div>
+<div class="el-div"><div data-callout-metadata="" data-callout-fold="" data-callout="proposition" class="callout an-math-callout" data-an-type="proposition">
+  <div class="callout-title" dir="auto"><div class="callout-icon"></div><div class="callout-title-inner"><span class="phb-type-label">Proposition 4</span><span class="phb-title-name">Velocity–score relation</span></div></div>
+  <div class="callout-content"><p dir="auto">$u_t(x)=\bigl(x+(1-t)\nabla\log p_t(x)\bigr)/t$.</p></div></div></div>
+<div class="el-div"><div data-callout-metadata="" data-callout-fold="" data-callout="corollary" class="callout an-math-callout" data-an-type="corollary">
+  <div class="callout-title" dir="auto"><div class="callout-icon"></div><div class="callout-title-inner"><span class="phb-type-label">Corollary 5</span><span class="phb-title-name">CFM and FM have the same gradients</span></div></div>
+  <div class="callout-content"><p dir="auto">$\nabla_\theta\mathcal L_{\mathrm{CFM}}=\nabla_\theta\mathcal L_{\mathrm{FM}}$.</p></div></div></div>
+<div class="el-div"><div data-callout-metadata="" data-callout-fold="" data-callout="example" class="callout an-math-callout" data-an-type="example">
+  <div class="callout-title" dir="auto"><div class="callout-icon"></div><div class="callout-title-inner"><span class="phb-type-label">Example 6</span><span class="phb-title-name">Gaussian data</span></div></div>
+  <div class="callout-content"><p dir="auto">$X_1\sim\mathcal N(\mu,\sigma^2I)$ gives $s_t^2=(1-t)^2+t^2\sigma^2$.</p></div></div></div>
+<div class="el-div"><div data-callout-metadata="" data-callout-fold="" data-callout="proof" class="callout an-math-callout" data-an-type="proof">
+  <div class="callout-title" dir="auto"><div class="callout-icon"></div><div class="callout-title-inner"><span class="phb-type-label">Proof</span><span class="phb-title-name"></span></div></div>
+  <div class="callout-content"><p dir="auto">Apply the tower property to $\nabla\varphi(X_t)^\top U_t$.</p></div></div></div>
+</div></div></div></div></div></body></html>

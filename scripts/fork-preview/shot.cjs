@@ -3,11 +3,11 @@
 const { app, BrowserWindow } = require('electron');
 const { writeFileSync } = require('node:fs');
 const { join } = require('node:path');
-const [out, theme = 'light'] = process.argv.slice(2).filter(a => !a.startsWith('-') && !a.endsWith('.cjs'));
+const [out, theme = 'light', variant = '', page = 'page.html'] = process.argv.slice(2).filter(a => !a.startsWith('--') && !a.endsWith('.cjs'));
 app.disableHardwareAcceleration();
 app.whenReady().then(async () => {
   const win = new BrowserWindow({ show: false, width: 1000, height: 800, webPreferences: { offscreen: false } });
-  await win.loadFile(join(__dirname, 'page.html'), { query: { theme } });
+  await win.loadFile(join(__dirname, page), { query: { theme, variant } });
   for (let i = 0; i < 100; i++) {
     if (await win.webContents.executeJavaScript('document.body.dataset.ready === "1"')) break;
     await new Promise(r => setTimeout(r, 100));

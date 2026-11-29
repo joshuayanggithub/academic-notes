@@ -3,6 +3,7 @@
  * Gives theorem-like environments the look of a LaTeX book: a thin frame,
  * "Theorem 11 (Title)." on its own line above the statement, an italic statement
  * for theorem-like types and an upright one for definitions and examples.
+ * Each type has a muted hue for its frame and label (variables at the end).
  * The look follows LaTeX-like Theorem & Equation Referencer (Ryota Ushio);
  * these rules are written for Academic Notes' own markup.
  *
@@ -29,16 +30,17 @@ html body .callout.callout[data-callout]:is(
 ) {
   --phb-accent: var(--text-normal);
   --phb-ink: var(--text-normal);
+  /* Each type's muted hue (set below); frame and label use it. */
+  --an-latex-ui: var(--an-latex-hue, var(--text-normal));
   /* Change this one line to restyle every box (e.g. var(--font-text) for the note font). */
   --an-latex-font: "Latin Modern Roman", "CMU Serif", "Times New Roman", serif;
-  /* Serif letters look smaller than the note's sans-serif at the same size;
-   * 1.1em keeps box text just a little smaller than the note text. */
-  --an-latex-size: 1.1em;
+  /* Box text uses the note's font size. */
+  --an-latex-size: 1em;
   --an-latex-line-height: 1.6;
   line-height: var(--an-latex-line-height);
   --an-box-margin: 1.2em 0;
   --an-box-padding: .6em 1em;
-  --an-box-border: 1px solid var(--text-normal);
+  --an-box-border: 1px solid color-mix(in srgb, var(--an-latex-ui) 70%, var(--background-primary));
   --an-box-radius: 3px;
   --an-box-background: transparent;
   --an-title-margin: 0 .3em 0 0;
@@ -73,7 +75,7 @@ html body .callout.callout[data-callout]:is(
   &.is-collapsed > .callout-content { display: none; }
 
   /* "Theorem 11 (Title)." instead of "Theorem 11 · Title". */
-  & .phb-type-label { font-weight: 700; }
+  & .phb-type-label { font-weight: 700; color: var(--an-latex-ui); }
   & .phb-title-name:not(:empty)::before { content: " ("; opacity: 1; }
   & .phb-title-name:not(:empty)::after { content: ")"; }
   & > .callout-title > .callout-title-inner::after { content: "."; font-weight: 700; }
@@ -93,3 +95,23 @@ html body .callout.callout[data-callout]:is(
   font-style: italic;
   & :is(strong, b) { font-style: italic; }
 }
+
+/* Muted hue per type. Change any line to recolor that type everywhere. */
+body {
+  --an-latex-def: #4f6d8f;      /* definition, assumption: slate blue */
+  --an-latex-thm: #5a5596;      /* theorem, axiom, hypothesis: indigo */
+  --an-latex-lem: #3d7c76;      /* lemma: teal */
+  --an-latex-prop: #87703f;     /* proposition: bronze */
+  --an-latex-cor: #5f7f52;      /* corollary: sage */
+  --an-latex-claim: #6b6b75;    /* claim, conjecture: gray */
+  --an-latex-example: #8c6650;  /* example, exercise: warm brown */
+}
+html body .callout.callout[data-callout]:is([data-callout="def"],[data-callout="definition"],[data-callout="assumption"],[data-callout="asm"]) { --an-latex-hue: var(--an-latex-def); }
+html body .callout.callout[data-callout]:is([data-callout="thm"],[data-callout="theorem"],[data-callout="axiom"],[data-callout="axm"],[data-callout="hypothesis"],[data-callout="hyp"]) { --an-latex-hue: var(--an-latex-thm); }
+html body .callout.callout[data-callout]:is([data-callout="lem"],[data-callout="lemma"]) { --an-latex-hue: var(--an-latex-lem); }
+html body .callout.callout[data-callout]:is([data-callout="prp"],[data-callout="prop"],[data-callout="proposition"]) { --an-latex-hue: var(--an-latex-prop); }
+html body .callout.callout[data-callout]:is([data-callout="cor"],[data-callout="corollary"]) { --an-latex-hue: var(--an-latex-cor); }
+html body .callout.callout[data-callout]:is([data-callout="claim"],[data-callout="clm"],[data-callout="conjecture"],[data-callout="cnj"]) { --an-latex-hue: var(--an-latex-claim); }
+html body .callout.callout[data-callout]:is([data-callout="example"],[data-callout="exm"],[data-callout="ex"],[data-callout="exa"],[data-callout="exercise"],[data-callout="exr"]) { --an-latex-hue: var(--an-latex-example); }
+/* Dark mode: the same hues, lifted toward white so they stay readable. */
+html body.theme-dark .callout.callout[data-callout] { --an-latex-ui: color-mix(in srgb, var(--an-latex-hue, var(--text-normal)) 55%, white); }
