@@ -1,0 +1,33 @@
+# Academic Notes (LaTeX look): fork notes
+
+This is a fork of Academic Notes by Kristal Boltinn (https://github.com/kristal-boltinn/academic-notes), MIT licence. It changes only the look of theorem-like boxes, to match a LaTeX book: a thin frame, **Theorem 11** (Title). inline with the text, an italic statement for theorem-like types, and a serif font.
+
+Plugin id: `academic-notes-latex`. The id is different from upstream's, so Obsidian's "Check for updates" never replaces this build with the upstream release. Note syntax (`> [!theorem] Title`, block references, index markers) is the same as upstream, so notes work with either plugin. Do not enable both at once.
+
+## Files the fork adds (no upstream file is edited)
+
+| File | Purpose |
+|---|---|
+| `src/styles/latex-look.css` | The LaTeX look. Edit this file to customize. `--an-latex-font` sets the box font. |
+| `scripts/fork-install.mjs` | Runs upstream's build, adds `latex-look.css`, writes the fork's manifest, installs into a vault. |
+| `scripts/fork-sync.sh` | Merges the newest upstream release, rebuilds, installs. |
+| `FORK.md` | This file. |
+
+Because the fork only adds files, merging an upstream release never conflicts.
+
+## Branches
+
+- `main`: an exact mirror of upstream `main`. Never commit here.
+- `latex-look`: the fork. It is based on upstream release tags, not on upstream `main`, so it only gets released code.
+
+## Commands
+
+Install or reinstall after editing `latex-look.css`:
+
+    node scripts/fork-install.mjs --vault "/Users/joshuayang/Documents/Obsidian Vault"
+
+Update to the newest upstream release:
+
+    scripts/fork-sync.sh "/Users/joshuayang/Documents/Obsidian Vault"
+
+Then restart Obsidian. Settings (in the vault's `plugins/academic-notes-latex/data.json`) are kept. Recommended settings for the LaTeX look: Numbering → continuous (`"numbering": "file"`) and Shared theorem counter on (`"sharedCounter": true`).
