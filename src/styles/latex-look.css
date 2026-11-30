@@ -8,7 +8,8 @@
  *
  * Kept in its own file so that upstream merges never conflict with it. It
  * only overrides the variables and a few properties set in callouts.css;
- * proofs and remarks keep upstream's style (they already look like LaTeX).
+ * proofs keep upstream's style (they already look like LaTeX). Remarks use
+ * the box layout with a gray dashed frame and an italic label (see below).
  * `html body .callout.callout[...]` (0,4,2) outranks upstream's per-type
  * `body.an-active .callout[...]` rules (0,4,1), which reset title colors. */
 
@@ -25,7 +26,8 @@ html body .callout.callout[data-callout]:is(
   [data-callout="claim"], [data-callout="clm"],
   [data-callout="conjecture"], [data-callout="cnj"],
   [data-callout="example"], [data-callout="exm"], [data-callout="ex"], [data-callout="exa"],
-  [data-callout="exercise"], [data-callout="exr"]
+  [data-callout="exercise"], [data-callout="exr"],
+  [data-callout="remark"], [data-callout="rem"], [data-callout="rmk"]
 ) {
   --phb-accent: var(--text-normal);
   --phb-ink: var(--text-normal);
@@ -89,6 +91,14 @@ html body .callout.callout[data-callout]:is(
   & > .callout-title > .callout-title-inner::after { content: "."; font-weight: 700; }
 }
 
+/* Remarks: the same layout, but a gray dashed frame and an italic, not bold,
+ * label (amsthm's "remark" style), so they look lighter than results. */
+html body .callout.callout[data-callout]:is([data-callout="remark"], [data-callout="rem"], [data-callout="rmk"]) {
+  --an-box-border: 1px dashed color-mix(in srgb, var(--text-normal) 40%, var(--background-primary));
+  & .phb-type-label { font-style: italic; font-weight: 400; color: var(--text-normal); }
+  & .phb-title-name, & .phb-title-name::before, & .phb-title-name::after { color: var(--text-normal); }
+  & > .callout-title > .callout-title-inner::after { font-weight: 400; }
+}
 
 /* Muted hue per type. Change any line to recolor that type everywhere. */
 body {
