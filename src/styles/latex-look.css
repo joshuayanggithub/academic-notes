@@ -119,3 +119,18 @@ html body .callout.callout[data-callout]:is([data-callout="claim"],[data-callout
 html body .callout.callout[data-callout]:is([data-callout="example"],[data-callout="exm"],[data-callout="ex"],[data-callout="exa"],[data-callout="exercise"],[data-callout="exr"]) { --an-latex-hue: var(--an-latex-example); }
 /* Dark mode: the same hues, lifted toward white so they stay readable. */
 html body.theme-dark .callout.callout[data-callout] { --an-latex-ui: color-mix(in srgb, var(--an-latex-hue, var(--text-normal)) 55%, white); }
+
+/* A block ID on its own line under the title (`> ^thm-id`) leaves an empty
+ * paragraph at the top of the box; hide it. */
+html body .callout.callout[data-callout] > .callout-content > p:empty { display: none; }
+
+/* Hover previews of a box: no extra frame padding, wide enough for display math. */
+.popover.hover-popover:has(.an-math-callout) {
+  --popover-width: min(720px, 90vw);
+  width: var(--popover-width);
+  & .markdown-embed { width: 100%; }
+  & .markdown-preview-view { padding: 6px 8px !important; }
+  & .markdown-preview-sizer { min-height: 0 !important; padding-bottom: 0 !important; }
+  & .mod-header { display: none; }
+}
+html body .popover.hover-popover .callout.callout[data-callout] { --an-box-margin: 0; }
