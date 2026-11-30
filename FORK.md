@@ -36,3 +36,10 @@ Update to the newest upstream release:
     scripts/fork-sync.sh "/Users/joshuayang/Documents/Obsidian Vault"
 
 Then restart Obsidian. Settings (in the vault's `plugins/academic-notes-latex/data.json`) are kept. Recommended settings for the LaTeX look: Numbering → continuous (`"numbering": "file"`) and Shared theorem counter on (`"sharedCounter": true`).
+
+## Bug fix carried by the fork
+
+Hover previews of a box (`[[#^id]]`) showed no "Theorem 1" label and could show the note's first equation in place of the box's own. Cause: in a block preview, Obsidian reports line numbers relative to the block, but the plugin matched them against the whole note. `src/fork/section-offset.ts` maps them back to note lines; `src/main.ts` calls it in one line (the only upstream file the fork changes, so an upstream merge can conflict there).
+
+Block IDs can go on the line under the title, inside the box (`> ^thm-id`, then `>`); the empty paragraph this leaves is hidden by `latex-look.css`.
+

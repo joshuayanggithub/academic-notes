@@ -39,6 +39,7 @@ import typographyCss from './styles/typography.css';
 import calloutCss from './styles/callouts.css';
 import layoutCss from '../snippets/academic-layout.css';
 import documentCss from './styles/document.css';
+import { noteSection } from './fork/section-offset';
 const sleep = (ms: number) => new Promise(resolve => window.setTimeout(resolve, ms));
 const jsonSafe = (obj: unknown) => JSON.stringify(obj).replace(/</g, '\\u003c').replace(/&/g, '\\u0026');
 function safeFolder(value: unknown) {
@@ -462,7 +463,7 @@ export default class AcademicNotes extends Plugin {
             restoreParagraphs(el);
             traceLayout(el, 'reading.render');
             const n = this.graph?.notes.get(ctx.sourcePath);
-            if (n) renderFragment(el, n, this.graph, node => ctx.getSectionInfo(node) || ctx.getSectionInfo(el));
+            if (n) renderFragment(el, n, this.graph, node => noteSection(ctx.getSectionInfo(node) || ctx.getSectionInfo(el), n.source));
             void showCatalogStatus(this, el, ctx).catch(e => this.recordError(t('检查索引状态'), e));
             layout?.refresh();
         };
