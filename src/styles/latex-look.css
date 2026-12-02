@@ -134,3 +134,45 @@ html body .callout.callout[data-callout] > .callout-content > p:empty { display:
   & .mod-header { display: none; }
 }
 html body .popover.hover-popover .callout.callout[data-callout] { --an-box-margin: 0; }
+
+/* Fork: algorithms in the algorithm2e look. Black rules (thick above and
+ * below, thin under the caption), no color, "Algorithm 1: Title" with a
+ * bold label, the LaTeX font, and a thin vertical bar for every block that
+ * encloses a line (for/while/if bodies). */
+html body .an-algorithm,
+html body .callout.callout[data-callout="algorithm"] {
+  --an-algorithm-accent: var(--text-normal);
+  --an-algorithm-indent: 1.3em;
+  --an-algorithm-bar: max(0.8px, 0.06em);
+  /* the look's font variables live on the theorem boxes; repeat them here */
+  --an-latex-font: "Latin Modern Roman", "CMU Serif", "Times New Roman", serif;
+  --an-latex-scale: 1.2;
+  --an-latex-math-zoom: calc(1 / var(--an-latex-scale));
+  font: 400 calc(var(--an-latex-scale) * 1em)/1.45 var(--an-latex-font);
+  border-top: 1.4px solid var(--text-normal) !important;
+  border-bottom: 1.4px solid var(--text-normal) !important;
+  & mjx-container { zoom: var(--an-latex-math-zoom); }
+  & > :is(.callout-title, .an-algorithm-caption) {
+    color: var(--text-normal) !important;
+    border-bottom: 0.8px solid var(--text-normal) !important;
+    padding: .2em .45em !important;
+    font-family: var(--an-latex-font);
+  }
+  & :is(.an-algorithm-title, .callout-title-inner) { color: var(--text-normal) !important; font-weight: 400; }
+  & .an-algorithm-label { font-weight: 700; }
+  & .callout-title-inner[data-an-algorithm-label]::before { content: attr(data-an-algorithm-label) ": "; }
+  & .an-algorithm-body { padding: .25em .45em .35em 1.1em; }
+  & .an-algorithm-line {
+    margin: 0 !important; padding: .06em 0;
+    background-image: repeating-linear-gradient(to right,
+      transparent 0 .35em, var(--text-normal) .35em calc(.35em + var(--an-algorithm-bar)),
+      transparent calc(.35em + var(--an-algorithm-bar)) var(--an-algorithm-indent));
+    background-size: calc(var(--an-algorithm-depth, 0) * var(--an-algorithm-indent)) 100%;
+    background-repeat: no-repeat;
+    background-position: var(--an-algorithm-number-width, 0px) 0;
+  }
+  &[data-an-algorithm-line-numbers="true"] { --an-algorithm-number-width: calc(2ch + .65em); }
+  & .an-algorithm-line-content { padding-inline-start: calc(var(--an-algorithm-depth, 0) * var(--an-algorithm-indent)); }
+  & .an-algorithm-keyword { font-weight: 700; }
+  & .an-algorithm-comment { color: var(--text-normal); font-style: normal; font-family: var(--font-monospace); font-size: .9em; }
+}

@@ -37,7 +37,7 @@ export function renderAlgorithm(host: HTMLElement, data: AlgorithmData, number =
     if (nativeTitle) caption.dataset.anAlgorithmLabel = name + (number ? ' ' + number : '');
     else { caption.removeAttribute('data-an-algorithm-label'); caption.replaceChildren(); }
     const decoratedCaption = nativeTitle ? doc.win.createDiv() : caption;
-    decoratedCaption.createSpan({ cls: 'an-algorithm-label', text: name + (number ? ' ' + number : '') });
+    decoratedCaption.createSpan({ cls: 'an-algorithm-label', text: name + (number ? ' ' + number : '') + (data.caption.length && !nativeTitle ? ':' : '') });
     const title = decoratedCaption.createSpan({ cls: 'an-algorithm-title' });
     const inline = (parent: HTMLElement, nodes: AlgorithmNode[]) => {
         for (let index = 0; index < nodes.length; index++) {
@@ -65,7 +65,8 @@ export function renderAlgorithm(host: HTMLElement, data: AlgorithmData, number =
             else parent.appendChild(doc.createTextNode(value));
         }
     };
-    if (data.caption.length && !nativeTitle) { title.appendChild(doc.createTextNode(' · ')); inline(title, data.caption); }
+    // Fork: algorithm2e caption "Algorithm 1: Title" (bold label with its colon; upstream uses " · ").
+    if (data.caption.length && !nativeTitle) { title.appendChild(doc.createTextNode(' ')); inline(title, data.caption); }
     let serial = 0, current: HTMLElement | undefined;
     const line = (depth: number, keyword = '', text?: AlgorithmNode, ending = '', numbered = true) => {
         const row = body.createDiv({ cls: 'an-algorithm-line' });

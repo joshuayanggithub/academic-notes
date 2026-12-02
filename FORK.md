@@ -45,5 +45,7 @@ Live Preview references (`[[#^id]]` shown as "Theorem 1") disappeared or flicker
 
 References and display math in a tab-indented sub-bullet stayed raw (`^thm-id`) and unnumbered. Cause: the indexer treated every line that starts with a tab or 4 spaces as an indented code block and masked it, also inside a list. CommonMark makes such a line code only outside a list and after a blank line. `maskedSource` in `src/indexing/engine.ts` (marked `Fork:`) now follows that rule.
 
+Algorithms (`> [!algorithm]`) have the algorithm2e look: black rules (thick above and below, thin under the caption), no color, a bold "Algorithm 1:" label, the LaTeX font, and a thin vertical bar for each enclosing block. The rules are at the end of `src/styles/latex-look.css`; the caption separator is changed in `src/algorithms/render.ts` (marked `Fork:`).
+
 Block IDs can go on the line under the title, inside the box (`> ^thm-id`, then `>`); the empty paragraph this leaves is hidden by `latex-look.css`.
 
