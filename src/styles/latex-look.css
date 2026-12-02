@@ -110,6 +110,60 @@ body {
   --an-latex-claim: #6b6b75;    /* claim, conjecture: gray */
   --an-latex-example: #8c6650;  /* example, exercise: warm brown */
 }
+/* Fork: alternative palettes, chosen in Style Settings (Academic Notes
+ * (LaTeX look) -> Box colors). Without Style Settings the muted palette
+ * above applies. */
+/* @settings
+name: Academic Notes (LaTeX look)
+id: academic-notes-latex
+settings:
+  - id: an-latex-palette
+    title: Box colors
+    description: Colors of the theorem, definition, lemma, proposition, corollary and example boxes
+    type: class-select
+    allowEmpty: false
+    default: an-palette-muted
+    options:
+      - label: Muted (original)
+        value: an-palette-muted
+      - label: Print classics (navy, green, oxblood)
+        value: an-palette-print
+      - label: Two-tone (results navy, definitions green)
+        value: an-palette-twotone
+      - label: Ink and red (black results, red definitions)
+        value: an-palette-ink-red
+      - label: Monochrome (no color)
+        value: an-palette-mono
+*/
+body.an-palette-print {
+  --an-latex-def: #2f5d3a;      /* definition: forest green */
+  --an-latex-thm: #1f3d73;      /* theorem: navy */
+  --an-latex-lem: #2c5a6b;      /* lemma: deep slate */
+  --an-latex-prop: #7a2433;     /* proposition: oxblood */
+  --an-latex-cor: #4a3378;      /* corollary: deep violet */
+  --an-latex-claim: #555555;    /* claim: gray */
+  --an-latex-example: #6b4c2e;  /* example: sepia */
+}
+body.an-palette-twotone {
+  --an-latex-def: #2f5d3a;
+  --an-latex-thm: #24406e; --an-latex-lem: #24406e; --an-latex-prop: #24406e;
+  --an-latex-cor: #24406e; --an-latex-claim: #24406e;
+  --an-latex-example: #666159;
+}
+body.an-palette-ink-red {
+  --an-latex-def: #8b1e1e;
+  --an-latex-thm: #222222; --an-latex-lem: #222222; --an-latex-prop: #222222;
+  --an-latex-cor: #222222; --an-latex-claim: #222222;
+  --an-latex-example: #5c5c5c;
+}
+body.an-palette-mono {
+  --an-latex-def: var(--text-normal); --an-latex-thm: var(--text-normal); --an-latex-lem: var(--text-normal);
+  --an-latex-prop: var(--text-normal); --an-latex-cor: var(--text-normal); --an-latex-claim: var(--text-normal);
+  --an-latex-example: var(--text-normal);
+}
+/* Black ink turns invisible on a dark background: use the text color there. */
+body.theme-dark:is(.an-palette-ink-red) { --an-latex-thm: var(--text-normal); --an-latex-lem: var(--text-normal); --an-latex-prop: var(--text-normal); --an-latex-cor: var(--text-normal); --an-latex-claim: var(--text-normal); }
+
 html body .callout.callout[data-callout]:is([data-callout="def"],[data-callout="definition"],[data-callout="assumption"],[data-callout="asm"]) { --an-latex-hue: var(--an-latex-def); }
 html body .callout.callout[data-callout]:is([data-callout="thm"],[data-callout="theorem"],[data-callout="axiom"],[data-callout="axm"],[data-callout="hypothesis"],[data-callout="hyp"]) { --an-latex-hue: var(--an-latex-thm); }
 html body .callout.callout[data-callout]:is([data-callout="lem"],[data-callout="lemma"]) { --an-latex-hue: var(--an-latex-lem); }

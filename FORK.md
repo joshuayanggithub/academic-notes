@@ -47,5 +47,7 @@ References and display math in a tab-indented sub-bullet stayed raw (`^thm-id`) 
 
 Algorithms (`> [!algorithm]`) have the algorithm2e look: black rules (thick above and below, thin under the caption), no color, a bold "Algorithm 1:" label, the LaTeX font, and a thin vertical bar for each enclosing block. The rules are at the end of `src/styles/latex-look.css`; the caption separator is changed in `src/algorithms/render.ts` (marked `Fork:`).
 
+Box colors: besides the muted palette, Style Settings → "Academic Notes (LaTeX look)" → "Box colors" offers Print classics, Two-tone, Ink and red, and Monochrome (body classes `an-palette-*` in `src/styles/latex-look.css`).
+
 Block IDs can go on the line under the title, inside the box (`> ^thm-id`, then `>`); the empty paragraph this leaves is hidden by `latex-look.css`.
 
