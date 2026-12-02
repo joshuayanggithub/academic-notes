@@ -12,6 +12,7 @@ import type AcademicNotes from '../main';
 import type { ParsedNote, SourceRecord, InlineMath, SourceReference, NoteGraph } from '../indexing/engine';
 import { ViewPlugin, Decoration, WidgetType, type EditorView, type ViewUpdate, type DecorationSet } from '@codemirror/view';
 import { StateEffect, type Range } from '@codemirror/state';
+import { refPrecedence, mapRefs, hideAtSelection } from '../fork/live-refs';
 type SectionInfo = { lineStart: number; lineEnd: number };
 // CodeMirror owns editable DOM. Reparenting its text while a title is edited can
 // trigger DOM reconciliation and repeated selection/scroll restoration.
@@ -251,7 +252,8 @@ function createLiveExtension(plugin: AcademicNotes) {
     class LinkWidget extends WidgetType {
         label: string; raw: string; path: string; offset: number;
         constructor(label: string, raw: string, path: string, offset: number) { super(); Object.assign(this, { label, raw, path, offset }); }
-        eq(b: LinkWidget) { return this.label === b.label && this.raw === b.raw && this.path === b.path && this.offset === b.offset; }
+        // Fork: the offset is read from the DOM at double-click time, so a shifted widget is reused, not rebuilt.
+        eq(b: LinkWidget) { return this.label === b.label && this.raw === b.raw && this.path === b.path; }
         toDOM(view: EditorView) {
             const a = view.dom.ownerDocument.win.createEl('a');
             a.className = 'internal-link an-ref';
@@ -265,13 +267,14 @@ function createLiveExtension(plugin: AcademicNotes) {
             a.addEventListener('click', open);
             a.addEventListener('keydown', e => { if (e.key === 'Enter')
                 open(e); });
-            a.addEventListener('dblclick', e => { e.preventDefault(); view.dispatch({ selection: { anchor: this.offset + 2 } }); view.focus(); });
+            a.addEventListener('dblclick', e => { e.preventDefault(); let at = this.offset; try { at = view.posAtDOM(a); } catch { /* detached */ } view.dispatch({ selection: { anchor: at + 2 } }); view.focus(); });
             return a;
         }
         ignoreEvent() { return true; }
     }
-    return ViewPlugin.fromClass(class {
+    return refPrecedence(ViewPlugin.fromClass(class {
         view: EditorView; disposed: boolean; decorations: DecorationSet; observer: MutationObserver;
+        all: DecorationSet; // Fork: every reference widget, before the selection is applied.
         idle: ReturnType<typeof editorIdleScheduler>;
         layouts = new WeakMap<HTMLElement, { key: string; nodes: Node[] }>();
         deferredSelection = false;
@@ -282,7 +285,7 @@ function createLiveExtension(plugin: AcademicNotes) {
             this.view = view;
             this.disposed = false;
             plugin.editorViews.add(view);
-            this.decorations = this.links(view);
+            this.all = this.links(view, true); this.decorations = hideAtSelection(this.all, view.state);
             this.idle = editorIdleScheduler(view.dom, () => { try { this.paint(); } catch (e) { plugin.recordError('Live Preview DOM', e); } });
             this.schedule();
             this.observer = new MutationObserver(() => this.schedule());
@@ -292,8 +295,14 @@ function createLiveExtension(plugin: AcademicNotes) {
             view.dom.ownerDocument.addEventListener('selectionchange', this.selectionChanged);
         }
         update(update: ViewUpdate) { if (update.docChanged || update.selectionSet || update.viewportChanged || update.geometryChanged || update.transactions.some(t => t.effects.some(e => e.is(refresh)))) {
-            this.decorations = this.links(update.view); this.schedule(); } }
-        links(view: EditorView) {
+            this.all = this.indexLags(update.view) ? mapRefs(this.all, update) : this.links(update.view, true);
+            this.decorations = hideAtSelection(this.all, update.state); this.schedule(); } }
+        // Fork: true while the index has not caught up with an edit of this note.
+        indexLags(view: EditorView) {
+            const info = view.state.field(Obs.editorInfoField, false), note = info?.file && plugin.graph?.notes.get(info.file.path);
+            return !!note && plugin.settings.livePreview && !plugin.previewPaused && note.source !== view.state.doc.toString();
+        }
+        links(view: EditorView, all = false) {
             const live = view.state.field(Obs.editorLivePreviewField, false), info = view.state.field(Obs.editorInfoField, false);
             if (!live || !info?.file || !plugin.settings.livePreview || plugin.previewPaused || !plugin.graph)
                 return Decoration.none;
@@ -307,9 +316,9 @@ function createLiveExtension(plugin: AcademicNotes) {
                     continue;
                 if (plugin.settings.respectAliases && ref.alias !== null)
                     continue;
-                if (view.state.selection.ranges.some(s => s.from <= ref.to && s.to >= ref.from))
+                if (!all && view.state.selection.ranges.some(s => s.from <= ref.to && s.to >= ref.from))
                     continue;
-                if (!view.visibleRanges.some(v => ref.to >= v.from && ref.from <= v.to))
+                if (!all && !view.visibleRanges.some(v => ref.to >= v.from && ref.from <= v.to))
                     continue;
                 const text = Engine.refText(ref.target, plugin.settings, ref.block);
                 ranges.push(Decoration.replace({ widget: new LinkWidget(text || '', ref.raw, note.path, ref.from) }).range(ref.from, ref.to));
@@ -397,6 +406,6 @@ function createLiveExtension(plugin: AcademicNotes) {
             }
             plugin.editorViews.delete(this.view);
         }
-    }, { decorations: v => v.decorations });
+    }, { decorations: v => v.decorations }));
 }
 export { titleRecord, mediaRecord, renderFragment, createLiveExtension, allNodes };

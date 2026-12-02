@@ -37,9 +37,11 @@ Update to the newest upstream release:
 
 Then restart Obsidian. Settings (in the vault's `plugins/academic-notes-latex/data.json`) are kept. Recommended settings for the LaTeX look: Numbering → continuous (`"numbering": "file"`) and Shared theorem counter on (`"sharedCounter": true`).
 
-## Bug fix carried by the fork
+## Bug fixes carried by the fork
 
 Hover previews of a box (`[[#^id]]`) showed no "Theorem 1" label and could show the note's first equation in place of the box's own. Cause: in a block preview, Obsidian reports line numbers relative to the block, but the plugin matched them against the whole note. `src/fork/section-offset.ts` maps them back to note lines; `src/main.ts` calls it in one line (the only upstream file the fork changes, so an upstream merge can conflict there).
+
+Live Preview references (`[[#^id]]` shown as "Theorem 1") disappeared or flickered. Two causes: (1) Obsidian hides the `[[` and `]]` of a link with replace decorations at the same positions as the plugin's widget; CodeMirror merged them and kept Obsidian's empty placeholder, so after the cursor passed next to a reference the whole reference became an empty span. (2) Upstream dropped every widget while the index lagged an edit, so all references in the note went blank after each keystroke until the index caught up. `src/fork/live-refs.ts` gives the widgets the highest precedence and maps all widget positions through edits while the index lags; `src/rendering/adapters.ts` calls it (a few lines, marked `Fork:`).
 
 Block IDs can go on the line under the title, inside the box (`> ^thm-id`, then `>`); the empty paragraph this leaves is hidden by `latex-look.css`.
 
