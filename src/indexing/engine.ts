@@ -141,6 +141,10 @@ function maskedSource(source: string) {
     masked = masked.replace(/<!-- academic-notes:index:start[^]*?<!-- academic-notes:index:end -->/g, blank);
     masked = masked.replace(/<!--[\s\S]*?(?:-->|$)/g, blank).replace(/%%[\s\S]*?(?:%%|$)/g, blank);
     let fence: string | null = null;
+    // Fork: an indented line is code only outside a list and after a blank
+    // line (or more code). A tab-indented sub-bullet or a lazy paragraph line
+    // is prose; masking it lost the references and math written there.
+    let inList = false, prevBlank = true, prevCode = false;
     masked = masked.split('\n').map(line => {
         const q = quote(line), m = q.body.match(/^(`{3,}|~{3,})/);
         if (fence) {
@@ -151,10 +155,22 @@ function maskedSource(source: string) {
         }
         if (m) {
             fence = m[1];
+            prevBlank = prevCode = false;
             return blank(line);
         }
-        if (!q.depth && /^(?: {4}|\t)/.test(line))
+        if (!line.trim()) {
+            prevBlank = true;
+            return line;
+        }
+        if (!q.depth && /^(?: {4}|\t)/.test(line) && !inList && (prevBlank || prevCode)) {
+            prevBlank = false; prevCode = true;
             return blank(line);
+        }
+        if (/^[ \t]*(?:[-*+]|\d{1,9}[.)])(?:[ \t]|$)/.test(line))
+            inList = true;
+        else if (!/^[ \t]/.test(line))
+            inList = false;
+        prevBlank = prevCode = false;
         return line.replace(/(`+)[^`\n]*?\1/g, blank);
     }).join('\n');
     return masked;

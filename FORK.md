@@ -43,5 +43,7 @@ Hover previews of a box (`[[#^id]]`) showed no "Theorem 1" label and could show 
 
 Live Preview references (`[[#^id]]` shown as "Theorem 1") disappeared or flickered. Two causes: (1) Obsidian hides the `[[` and `]]` of a link with replace decorations at the same positions as the plugin's widget; CodeMirror merged them and kept Obsidian's empty placeholder, so after the cursor passed next to a reference the whole reference became an empty span. (2) Upstream dropped every widget while the index lagged an edit, so all references in the note went blank after each keystroke until the index caught up. `src/fork/live-refs.ts` gives the widgets the highest precedence and maps all widget positions through edits while the index lags; `src/rendering/adapters.ts` calls it (a few lines, marked `Fork:`).
 
+References and display math in a tab-indented sub-bullet stayed raw (`^thm-id`) and unnumbered. Cause: the indexer treated every line that starts with a tab or 4 spaces as an indented code block and masked it, also inside a list. CommonMark makes such a line code only outside a list and after a blank line. `maskedSource` in `src/indexing/engine.ts` (marked `Fork:`) now follows that rule.
+
 Block IDs can go on the line under the title, inside the box (`> ^thm-id`, then `>`); the empty paragraph this leaves is hidden by `latex-look.css`.
 

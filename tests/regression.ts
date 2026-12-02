@@ -250,6 +250,14 @@ test('H6 is a heading; explicit figures are numbered; code fences are not declar
   assert.equal(note.theorems.length, 0);
 });
 
+test('fork: tab-indented sub-bullets and lazy lines are prose; real indented code is not', () => {
+  const src = '> [!theorem] T\n> ^thm-a\n>\n> x\n\n1. Step\n\t- uses [[#^thm-a]] and $$y=1$$\n2. Next\n    - also [[#^thm-a]]\n\nPara line\n\tlazy [[#^thm-a]]\n\n    code [[#^thm-a]]\n    more [[#^thm-a]]\n';
+  const note = Engine.parse('a.md', src);
+  Engine.graph([note]);
+  assert.deepEqual(note.refs.map(r => r.line), [6, 8, 11]);
+  assert.equal(note.equations.length, 1);
+});
+
 test('cross-file references control equation numbering and book renumbering', () => {
   const a = Engine.parse('a.md', '## Section\n$$x=1$$\n\n^eq-one\n\n$$y=2$$\n\n^eq-two');
   const b = Engine.parse('b.md', '[[a#^eq-one]]');
