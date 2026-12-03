@@ -84,11 +84,11 @@ html body .callout.callout[data-callout]:is(
   &.is-collapsed > .callout-title { margin-bottom: 0 !important; }
   &.is-collapsed > .callout-content { display: none; }
 
-  /* "Theorem 11 (Title)." instead of "Theorem 11 · Title". */
+  /* "Theorem 11 (Title)" instead of "Theorem 11 · Title"; no period after it. */
   & .phb-type-label { font-weight: 700; color: var(--an-latex-ui); }
   & .phb-title-name:not(:empty)::before { content: " ("; opacity: 1; }
   & .phb-title-name:not(:empty)::after { content: ")"; }
-  & > .callout-title > .callout-title-inner::after { content: "."; font-weight: 700; }
+  & > .callout-title > .callout-title-inner::after { content: none; }
 }
 
 /* Remarks: the same layout, but a gray dashed frame and an italic, not bold,
@@ -97,7 +97,6 @@ html body .callout.callout[data-callout]:is([data-callout="remark"], [data-callo
   --an-box-border: 1px dashed color-mix(in srgb, var(--text-normal) 40%, var(--background-primary));
   & .phb-type-label { font-style: italic; font-weight: 400; color: var(--text-normal); }
   & .phb-title-name, & .phb-title-name::before, & .phb-title-name::after { color: var(--text-normal); }
-  & > .callout-title > .callout-title-inner::after { font-weight: 400; }
 }
 
 /* Muted hue per type. Change any line to recolor that type everywhere. */
@@ -134,6 +133,38 @@ settings:
         value: an-palette-ink-red
       - label: Monochrome (no color)
         value: an-palette-mono
+      - label: Custom (set the colors below)
+        value: an-palette-custom
+  - id: an-custom-def
+    title: Custom - definition
+    type: variable-color
+    format: hex
+    default: '#2f5d3a'
+  - id: an-custom-thm
+    title: Custom - theorem
+    type: variable-color
+    format: hex
+    default: '#1f3d73'
+  - id: an-custom-lem
+    title: Custom - lemma
+    type: variable-color
+    format: hex
+    default: '#2c5a6b'
+  - id: an-custom-prop
+    title: Custom - proposition
+    type: variable-color
+    format: hex
+    default: '#7a2433'
+  - id: an-custom-cor
+    title: Custom - corollary
+    type: variable-color
+    format: hex
+    default: '#4a3378'
+  - id: an-custom-example
+    title: Custom - example
+    type: variable-color
+    format: hex
+    default: '#6b4c2e'
 */
 body.an-palette-print {
   --an-latex-def: #2f5d3a;      /* definition: forest green */
@@ -155,6 +186,12 @@ body.an-palette-ink-red {
   --an-latex-thm: #222222; --an-latex-lem: #222222; --an-latex-prop: #222222;
   --an-latex-cor: #222222; --an-latex-claim: #222222;
   --an-latex-example: #5c5c5c;
+}
+body.an-palette-custom {
+  --an-latex-def: var(--an-custom-def, #2f5d3a); --an-latex-thm: var(--an-custom-thm, #1f3d73);
+  --an-latex-lem: var(--an-custom-lem, #2c5a6b); --an-latex-prop: var(--an-custom-prop, #7a2433);
+  --an-latex-cor: var(--an-custom-cor, #4a3378); --an-latex-claim: var(--an-custom-thm, #1f3d73);
+  --an-latex-example: var(--an-custom-example, #6b4c2e);
 }
 body.an-palette-mono {
   --an-latex-def: var(--text-normal); --an-latex-thm: var(--text-normal); --an-latex-lem: var(--text-normal);
