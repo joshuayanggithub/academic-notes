@@ -234,7 +234,9 @@ html body .popover.hover-popover .callout.callout[data-callout] { --an-box-margi
 /* Fork: algorithms in the algorithm2e look. Black rules (thick above and
  * below, thin under the caption), no color, "Algorithm 1: Title" with a
  * bold label, the LaTeX font, and a thin vertical bar for every block that
- * encloses a line (for/while/if bodies). */
+ * encloses a line (for/while/if bodies). The block is always white paper
+ * with black ink, also in a dark theme, with a white margin around the
+ * rules, so it looks like a figure cut from a LaTeX PDF. */
 html body .an-algorithm,
 html body .callout.callout[data-callout="algorithm"] {
   --an-algorithm-accent: var(--text-normal);
@@ -244,6 +246,13 @@ html body .callout.callout[data-callout="algorithm"] {
   --an-latex-font: "Latin Modern Roman", "CMU Serif", "Times New Roman", serif;
   --an-latex-scale: 1.2;
   --an-latex-math-zoom: calc(1 / var(--an-latex-scale));
+  --an-algorithm-paper: #ffffff;
+  --text-normal: #111111; --text-muted: #444444; --text-faint: #777777;
+  --text-accent: #1f3d73; --link-color: #1f3d73; --code-normal: #111111;
+  color: #111111 !important;
+  background: var(--an-algorithm-paper) !important;
+  box-shadow: 0 0 0 .55em var(--an-algorithm-paper) !important;
+  margin-block: 1.8em !important; margin-inline: .55em !important;
   font: 400 calc(var(--an-latex-scale) * 1em)/1.45 var(--an-latex-font);
   border-top: 1.4px solid var(--text-normal) !important;
   border-bottom: 1.4px solid var(--text-normal) !important;
