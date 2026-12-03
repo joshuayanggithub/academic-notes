@@ -99,19 +99,24 @@ html body .callout.callout[data-callout]:is([data-callout="remark"], [data-callo
   & .phb-title-name, & .phb-title-name::before, & .phb-title-name::after { color: var(--text-normal); }
 }
 
-/* Muted hue per type. Change any line to recolor that type everywhere. */
+/* Hue per type (default: Print classics). Change any line to recolor that type everywhere. */
 body {
-  --an-latex-def: #4f6d8f;      /* definition, assumption: slate blue */
-  --an-latex-thm: #5a5596;      /* theorem, axiom, hypothesis: indigo */
-  --an-latex-lem: #3d7c76;      /* lemma: teal */
-  --an-latex-prop: #87703f;     /* proposition: bronze */
-  --an-latex-cor: #5f7f52;      /* corollary: sage */
-  --an-latex-claim: #6b6b75;    /* claim, conjecture: gray */
-  --an-latex-example: #8c6650;  /* example, exercise: warm brown */
+  --an-latex-def: #2f5d3a;      /* definition, assumption: forest green */
+  --an-latex-thm: #7a2433;      /* theorem, axiom, hypothesis: oxblood */
+  --an-latex-lem: #2c5a6b;      /* lemma: deep slate */
+  --an-latex-prop: #1f3d73;     /* proposition: navy */
+  --an-latex-cor: #4a3378;      /* corollary: deep violet */
+  --an-latex-claim: #555555;    /* claim, conjecture: gray */
+  --an-latex-example: #6b4c2e;  /* example, exercise: sepia */
+}
+/* The original muted palette. */
+body.an-palette-muted {
+  --an-latex-def: #4f6d8f; --an-latex-thm: #5a5596; --an-latex-lem: #3d7c76; --an-latex-prop: #87703f;
+  --an-latex-cor: #5f7f52; --an-latex-claim: #6b6b75; --an-latex-example: #8c6650;
 }
 /* Fork: alternative palettes, chosen in Style Settings (Academic Notes
- * (LaTeX look) -> Box colors). Without Style Settings the muted palette
- * above applies. */
+ * (LaTeX look) -> Box colors). Without Style Settings the Print classics
+ * palette above applies. */
 /* @settings
 name: Academic Notes (LaTeX look)
 id: academic-notes-latex
@@ -121,12 +126,12 @@ settings:
     description: Colors of the theorem, definition, lemma, proposition, corollary and example boxes
     type: class-select
     allowEmpty: false
-    default: an-palette-muted
+    default: an-palette-print
     options:
+      - label: Print classics (default; red theorems, navy propositions)
+        value: an-palette-print
       - label: Muted (original)
         value: an-palette-muted
-      - label: Print classics (navy, green, oxblood)
-        value: an-palette-print
       - label: Two-tone (results navy, definitions green)
         value: an-palette-twotone
       - label: Ink and red (black results, red definitions)
@@ -144,7 +149,7 @@ settings:
     title: Custom - theorem
     type: variable-color
     format: hex
-    default: '#1f3d73'
+    default: '#7a2433'
   - id: an-custom-lem
     title: Custom - lemma
     type: variable-color
@@ -154,7 +159,7 @@ settings:
     title: Custom - proposition
     type: variable-color
     format: hex
-    default: '#7a2433'
+    default: '#1f3d73'
   - id: an-custom-cor
     title: Custom - corollary
     type: variable-color
@@ -168,9 +173,9 @@ settings:
 */
 body.an-palette-print {
   --an-latex-def: #2f5d3a;      /* definition: forest green */
-  --an-latex-thm: #1f3d73;      /* theorem: navy */
+  --an-latex-thm: #7a2433;      /* theorem: oxblood */
   --an-latex-lem: #2c5a6b;      /* lemma: deep slate */
-  --an-latex-prop: #7a2433;     /* proposition: oxblood */
+  --an-latex-prop: #1f3d73;     /* proposition: navy */
   --an-latex-cor: #4a3378;      /* corollary: deep violet */
   --an-latex-claim: #555555;    /* claim: gray */
   --an-latex-example: #6b4c2e;  /* example: sepia */
@@ -188,9 +193,9 @@ body.an-palette-ink-red {
   --an-latex-example: #5c5c5c;
 }
 body.an-palette-custom {
-  --an-latex-def: var(--an-custom-def, #2f5d3a); --an-latex-thm: var(--an-custom-thm, #1f3d73);
-  --an-latex-lem: var(--an-custom-lem, #2c5a6b); --an-latex-prop: var(--an-custom-prop, #7a2433);
-  --an-latex-cor: var(--an-custom-cor, #4a3378); --an-latex-claim: var(--an-custom-thm, #1f3d73);
+  --an-latex-def: var(--an-custom-def, #2f5d3a); --an-latex-thm: var(--an-custom-thm, #7a2433);
+  --an-latex-lem: var(--an-custom-lem, #2c5a6b); --an-latex-prop: var(--an-custom-prop, #1f3d73);
+  --an-latex-cor: var(--an-custom-cor, #4a3378); --an-latex-claim: #555555;
   --an-latex-example: var(--an-custom-example, #6b4c2e);
 }
 body.an-palette-mono {
